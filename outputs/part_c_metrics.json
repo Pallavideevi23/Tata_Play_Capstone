@@ -1,0 +1,216 @@
+{
+  "elbow": [
+    {
+      "k": 2,
+      "inertia": 3728.2189403295956,
+      "silhouette": 0.4199240208026058
+    },
+    {
+      "k": 3,
+      "inertia": 2812.9584028708796,
+      "silhouette": 0.3463761200943379
+    },
+    {
+      "k": 4,
+      "inertia": 2193.9331750253696,
+      "silhouette": 0.3400109580284944
+    },
+    {
+      "k": 5,
+      "inertia": 1781.0921278785052,
+      "silhouette": 0.3433652794755344
+    },
+    {
+      "k": 6,
+      "inertia": 1502.4758191592898,
+      "silhouette": 0.34402889184125757
+    },
+    {
+      "k": 7,
+      "inertia": 1292.830430970911,
+      "silhouette": 0.3638109368290012
+    },
+    {
+      "k": 8,
+      "inertia": 1191.416877948094,
+      "silhouette": 0.3355320518462635
+    }
+  ],
+  "chosen_k": 4,
+  "profiles": [
+    {
+      "segment_id": 0,
+      "size": 593,
+      "mean_tenure": 23.58347386172007,
+      "mean_hours": 7.077065767284991,
+      "mean_monthly_recharge": 301.3254637436762,
+      "churn_rate": 0.224283305227656
+    },
+    {
+      "segment_id": 1,
+      "size": 543,
+      "mean_tenure": 34.16206261510129,
+      "mean_hours": 22.238858195211787,
+      "mean_monthly_recharge": 559.7274401473296,
+      "churn_rate": 0.13443830570902393
+    },
+    {
+      "segment_id": 2,
+      "size": 480,
+      "mean_tenure": 34.202083333333334,
+      "mean_hours": 33.638958333333335,
+      "mean_monthly_recharge": 942.3229166666666,
+      "churn_rate": 0.10625
+    },
+    {
+      "segment_id": 3,
+      "size": 784,
+      "mean_tenure": 6.316326530612245,
+      "mean_hours": 14.85076530612245,
+      "mean_monthly_recharge": 513.5076530612245,
+      "churn_rate": 0.3278061224489796
+    }
+  ],
+  "segment_names": {
+    "0": "Steady Families",
+    "1": "Value Viewers",
+    "2": "Premium Engaged",
+    "3": "At-Risk Newcomers"
+  },
+  "premium_segment": 2,
+  "at_risk_segment": 3,
+  "new_subscriber": {
+    "scaled": [
+      -1.2062717123344837,
+      -0.3225807268903117,
+      -0.1428915153519913
+    ],
+    "distances": [
+      1.7082664758029578,
+      2.0936650109779604,
+      3.1170353547743073,
+      0.15294718585367348
+    ],
+    "nearest_segment_id": 3,
+    "predict_segment_id": 3
+  },
+  "correlation_matrix": {
+    "hours_watched_per_week": {
+      "hours_watched_per_week": 1.0,
+      "hd_hours_per_week": 0.9788028063238217,
+      "sports_hours_per_week": 0.9469007133701174,
+      "channels_watched": 0.9378396051698829
+    },
+    "hd_hours_per_week": {
+      "hours_watched_per_week": 0.9788028063238217,
+      "hd_hours_per_week": 1.0,
+      "sports_hours_per_week": 0.9266893059580039,
+      "channels_watched": 0.9208447778701108
+    },
+    "sports_hours_per_week": {
+      "hours_watched_per_week": 0.9469007133701174,
+      "hd_hours_per_week": 0.9266893059580039,
+      "sports_hours_per_week": 1.0,
+      "channels_watched": 0.8913728774497703
+    },
+    "channels_watched": {
+      "hours_watched_per_week": 0.9378396051698829,
+      "hd_hours_per_week": 0.9208447778701108,
+      "sports_hours_per_week": 0.8913728774497703,
+      "channels_watched": 1.0
+    }
+  },
+  "high_correlations": [
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "hd_hours_per_week",
+      "correlation": 0.9788028063238217
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9469007133701174
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9378396051698829
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9266893059580039
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9208447778701108
+    }
+  ],
+  "spend_split": {
+    "train": 1508,
+    "test": 378
+  },
+  "spend_metrics": {
+    "linear": {
+      "best_alpha": null,
+      "cv_r2": 0.9941145199647703,
+      "test_r2": 0.9929951843387629,
+      "mae": 20.156735059801697,
+      "rmse": 24.70148053803649
+    },
+    "ridge": {
+      "best_alpha": 0.01,
+      "cv_r2": 0.9941145214761355,
+      "test_r2": 0.9929954387100552,
+      "mae": 20.156357101031823,
+      "rmse": 24.701032031974737
+    },
+    "lasso": {
+      "best_alpha": 0.1,
+      "cv_r2": 0.9941211630059918,
+      "test_r2": 0.9930250563326836,
+      "mae": 20.113493930121134,
+      "rmse": 24.648754608626472
+    }
+  },
+  "lasso_zero_coefficients": [
+    "tenure_months",
+    "hours_watched_per_week",
+    "channels_watched"
+  ],
+  "lasso_coefficients": {
+    "monthly_recharge_inr": 269.5999891850186,
+    "tenure_months": 0.0,
+    "hours_watched_per_week": -0.0,
+    "hd_hours_per_week": 30.980261110443283,
+    "sports_hours_per_week": 23.86718782712859,
+    "channels_watched": 0.0,
+    "support_calls_90d": -0.930925838638479
+  },
+  "stability_coefficients": {
+    "linear": [
+      -5.731494761514398,
+      -1.7121639243986948,
+      -4.8385570093482055,
+      -7.736449235337231,
+      -4.733468527153043
+    ],
+    "ridge": [
+      13.25981578093536,
+      15.553739622958046,
+      13.58118931753601,
+      13.02367346204125,
+      13.786054501391911
+    ]
+  },
+  "stability_std_population": {
+    "linear": 1.9451437152262778,
+    "ridge": 0.8955216720012226
+  },
+  "priority": {
+    "rows": 15,
+    "rar_sum": 8716.530696338834,
+    "churned_count": 12
+  }
+}

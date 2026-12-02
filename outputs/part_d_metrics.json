@@ -1,0 +1,287 @@
+{
+  "client_demonstrations": {
+    "unauthorized_status": 401,
+    "wrong_url_status": 404,
+    "max_tokens_finish_reason": "length",
+    "no_memory_alone": "I do not know your name.",
+    "name_with_history": "Your name is Asha.",
+    "calls_requested": 30,
+    "rate_limits_recovered": 3,
+    "post_calls_total": 33
+  },
+  "pydantic_demonstrations": {
+    "string_3_converted_to": 3,
+    "invalid_urgency": [
+      {
+        "field": "urgency",
+        "type": "less_than_equal"
+      }
+    ],
+    "invalid_category": [
+      {
+        "field": "category",
+        "type": "literal_error"
+      }
+    ]
+  },
+  "classification": {
+    "weak": {
+      "valid": 0,
+      "accuracy": 0.0,
+      "recovered_429": 18
+    },
+    "zero_shot": {
+      "valid": 146,
+      "accuracy": 0.8424657534246576,
+      "recovered_429": 18
+    },
+    "few_shot": {
+      "valid": 146,
+      "accuracy": 0.9726027397260274,
+      "recovered_429": 18
+    },
+    "few_shot_errors": [
+      {
+        "ticket_id": "T0041",
+        "true_category": "plan_change",
+        "few_shot": "billing",
+        "text": "Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan."
+      },
+      {
+        "ticket_id": "T0094",
+        "true_category": "cancellation",
+        "few_shot": "signal",
+        "text": "I want to cancel my subscription because the picture keeps freezing."
+      },
+      {
+        "ticket_id": "T0110",
+        "true_category": "signal",
+        "few_shot": "cancellation",
+        "text": "Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night."
+      },
+      {
+        "ticket_id": "T0136",
+        "true_category": "signal",
+        "few_shot": "cancellation",
+        "text": "Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help."
+      }
+    ]
+  },
+  "extraction": {
+    "valid_first": 118,
+    "valid_after_retry": 28,
+    "manual_review": 4,
+    "first_attempt_failures": 32,
+    "failure_kinds": {
+      "invalid_json": 16,
+      "schema": 16
+    },
+    "schema_failure_fields": {
+      "urgency": 6,
+      "category": 10
+    },
+    "valid_wants_refund": 31,
+    "valid_null_subscriber": 75,
+    "recovered_429": 23
+  },
+  "retrieval": {
+    "chunks_400_60": 13,
+    "top3_file_hits": 12,
+    "top1_file_hits": 12,
+    "answerable_top1_similarity": {
+      "min": 0.333993136882782,
+      "max": 0.6365548372268677,
+      "mean": 0.5135308454434077
+    },
+    "unanswerable_top1_similarity": [
+      0.06939202547073364,
+      -0.046615004539489746,
+      0.2954450249671936,
+      0.3037024736404419
+    ],
+    "keyword_top1_correct": 9,
+    "grounded_fact_hits": 12,
+    "unanswerable_fallbacks": 4,
+    "ungrounded_unique_answers": 1,
+    "small_chunk_count": 25,
+    "small_top3_fact_hits": 11,
+    "small_grounded_fact_hits": 8,
+    "retrieval_rows": [
+      {
+        "question": "My top-up money was deducted but the recharge did not go through. When will I get it back?",
+        "expected_file": "recharge_and_refund_policy.txt",
+        "top1_source": "recharge_and_refund_policy.txt",
+        "top1_similarity": 0.6365548372268677,
+        "hit_at_3": true,
+        "grounded_answer": "If the amount is debited but the recharge fails, the amount is returned to the original payment method within 5 working days.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "5 working days"
+      },
+      {
+        "question": "I paid cash at a shop and need my money returned. How long does that take?",
+        "expected_file": "recharge_and_refund_policy.txt",
+        "top1_source": "recharge_and_refund_policy.txt",
+        "top1_similarity": 0.5745007991790771,
+        "hit_at_3": true,
+        "grounded_answer": "Refunds for cash recharges made at retail partners are paid to the subscriber's bank account after verification, within 10 working\n\n \nscriber's bank account after verification, within 10 working days.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "10 working days"
+      },
+      {
+        "question": "I topped up the wrong customer ID by mistake. Can the payment be moved?",
+        "expected_file": "recharge_and_refund_policy.txt",
+        "top1_source": "recharge_and_refund_policy.txt",
+        "top1_similarity": 0.43854790925979614,
+        "hit_at_3": true,
+        "grounded_answer": "A recharge made on the wrong subscriber ID can be transferred to the correct ID only within 24 hours of the payment and only if the amount has not been used.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "24 hours"
+      },
+      {
+        "question": "What happens if my automatic payment does not go through?",
+        "expected_file": "recharge_and_refund_policy.txt",
+        "top1_source": "recharge_and_refund_policy.txt",
+        "top1_similarity": 0.4530952572822571,
+        "hit_at_3": true,
+        "grounded_answer": "Auto-renew failures are retried automatically twice, 24 hours apart, before the subscription is suspended.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "twice"
+      },
+      {
+        "question": "Can I switch to a cheaper pack right away?",
+        "expected_file": "plan_change_policy.txt",
+        "top1_source": "plan_change_policy.txt",
+        "top1_similarity": 0.49194979667663574,
+        "hit_at_3": true,
+        "grounded_answer": "A downgrade takes effect from the next billing cycle and can be requested only once in every 90 days.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "next billing cycle"
+      },
+      {
+        "question": "How many extra channel packs can I keep at once?",
+        "expected_file": "plan_change_policy.txt",
+        "top1_source": "plan_change_policy.txt",
+        "top1_similarity": 0.407243013381958,
+        "hit_at_3": true,
+        "grounded_answer": "A subscriber can hold a maximum of 3 add-on packs at a time.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "maximum of 3"
+      },
+      {
+        "question": "What does it cost to get an HD capable box if I am on a Standard plan?",
+        "expected_file": "plan_change_policy.txt",
+        "top1_source": "plan_change_policy.txt",
+        "top1_similarity": 0.616881251335144,
+        "hit_at_3": true,
+        "grounded_answer": "Moving from a standard definition plan to an HD plan needs an HD-capable set top box; the box swap is free for Premium plans and costs INR 250 for all other plans.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "INR 250"
+      },
+      {
+        "question": "Which discount does a long-term subscriber who is likely to leave get?",
+        "expected_file": "retention_offers_policy.txt",
+        "top1_source": "retention_offers_policy.txt",
+        "top1_similarity": 0.6119451522827148,
+        "hit_at_3": true,
+        "grounded_answer": "A High risk subscriber with a tenure of 12 months or more is eligible for a loyalty discount of 15 percent on the next three recharges.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "15 percent"
+      },
+      {
+        "question": "Can a customer take two offers back to back?",
+        "expected_file": "retention_offers_policy.txt",
+        "top1_source": "retention_offers_policy.txt",
+        "top1_similarity": 0.48215705156326294,
+        "hit_at_3": true,
+        "grounded_answer": "A subscriber who accepted an offer in the last 180 days is not eligible for another one.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "180 days"
+      },
+      {
+        "question": "My picture keeps breaking up and freezing. What will the company do first?",
+        "expected_file": "technical_support_policy.txt",
+        "top1_source": "technical_support_policy.txt",
+        "top1_similarity": 0.333993136882782,
+        "hit_at_3": true,
+        "grounded_answer": "Signal loss and pixelation complaints are first handled by a remote refresh of the set top box, attempted within 2 hours of the call.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "2 hours"
+      },
+      {
+        "question": "How soon does an engineer visit a Premium customer's home?",
+        "expected_file": "technical_support_policy.txt",
+        "top1_source": "technical_support_policy.txt",
+        "top1_similarity": 0.5397710800170898,
+        "hit_at_3": true,
+        "grounded_answer": "If the problem continues, a technician visit is scheduled within 48 hours, or within 24 hours for Premium and Premium Plus subscribers.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "24 hours"
+      },
+      {
+        "question": "What is the fee for not sending the set top box back after closing the account?",
+        "expected_file": "cancellation_policy.txt",
+        "top1_source": "cancellation_policy.txt",
+        "top1_similarity": 0.5757308602333069,
+        "hit_at_3": true,
+        "grounded_answer": "The set top box must be returned within 15 days of closure, otherwise a non-return charge of INR 1,000 applies.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": "INR 1,000"
+      },
+      {
+        "question": "Who won the cricket world cup final?",
+        "expected_file": "",
+        "top1_source": "recharge_and_refund_policy.txt",
+        "top1_similarity": 0.06939202547073364,
+        "hit_at_3": false,
+        "grounded_answer": "I don't have enough information to answer that.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": ""
+      },
+      {
+        "question": "Give me a recipe for paneer butter masala.",
+        "expected_file": "",
+        "top1_source": "plan_change_policy.txt",
+        "top1_similarity": -0.046615004539489746,
+        "hit_at_3": false,
+        "grounded_answer": "I don't have enough information to answer that.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": ""
+      },
+      {
+        "question": "Does the company offer a student discount?",
+        "expected_file": "",
+        "top1_source": "retention_offers_policy.txt",
+        "top1_similarity": 0.2954450249671936,
+        "hit_at_3": false,
+        "grounded_answer": "I don't have enough information to answer that.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": ""
+      },
+      {
+        "question": "Is international roaming available on the mobile app?",
+        "expected_file": "",
+        "top1_source": "plan_change_policy.txt",
+        "top1_similarity": 0.3037024736404419,
+        "hit_at_3": false,
+        "grounded_answer": "I don't have enough information to answer that.",
+        "ungrounded_answer": "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.",
+        "expected_fact": ""
+      }
+    ]
+  },
+  "retention_briefs": {
+    "valid": 15,
+    "risk_band_counts": {
+      "High": 14,
+      "Medium": 1
+    },
+    "action_counts": {
+      "Offer a free add-on pack for 2 months.": 6,
+      "Offer an auto-renew setup call and a 7 day grace extension.": 4,
+      "Offer a loyalty discount of 15 percent on the next three recharges.": 4,
+      "No retention offer applies; keep monitoring the account.": 1
+    },
+    "consistent": true
+  },
+  "retention_429_recovered": 1
+}
