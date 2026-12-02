@@ -53,7 +53,16 @@ Pandas types and null checks for raw `subscribers.csv` (2,415 × 17):
 | next_cycle_recharge_inr | float64 | 516 | 21.366 |
 | churned | int64 | 0 | 0.000 |
 
-Raw `recharges.csv` has 13,055 rows and 6 columns. All columns have 0 missing values (0.000%). `recharge_id`, `subscriber_id`, `recharge_date`, `amount_inr`, `status`, and `channel` are object dtype before cleaning.
+Raw `recharges.csv` has 13,055 rows and 6 columns. All six columns have 0 missing values (0.000%); the per-column audit is below.
+
+| Column | dtype | Missing | Missing % |
+|---|---:|---:|---:|
+| recharge_id | object | 0 | 0.000 |
+| subscriber_id | object | 0 | 0.000 |
+| recharge_date | object | 0 | 0.000 |
+| amount_inr | object | 0 | 0.000 |
+| status | object | 0 | 0.000 |
+| channel | object | 0 | 0.000 |
 
 | Raw check | Subscribers | Recharges |
 |---|---:|---:|
@@ -183,7 +192,7 @@ The threshold sweep tests 0.10 through 0.90 in 0.05 steps and minimizes `1,200 �
 
 The selected forest costs 44.4% of the no-action policy and has recall 0.718 and F1 0.607. Logistic regression is easier to explain through signed coefficients, while the forest gives a stronger validation cost here; the retention team can use the feature-importance ranking to explain the main drivers. No imputer, scaler, encoder, or threshold search used test rows. `outputs/churn_model.joblib` reloads with identical test predictions, and `outputs/test_scores.csv` contains 480 subscribers with ID, probability, and true label.
 
-The leading forest features are support calls (0.196), recharge recency (0.091), tenure (0.082), successful recharges (0.079), and HD viewing hours (0.067). Logistic coefficients are positive for support calls (+1.075), negative for tenure (−0.511), and positive for failed recharges (+0.211): more recent support problems and failed payments raise estimated risk, while longer tenure lowers it.
+Using the pipeline feature names, the leading forest features are `support_calls_90d` (0.196; support calls), `recency_days` (0.091; recharge recency), `tenure_months` (0.082; tenure), `n_success_6m` (0.079; successful recharges), and `hd_hours_per_week` (0.067; HD viewing hours). Logistic coefficients are positive for `support_calls_90d` (+1.075), negative for `tenure_months` (−0.511), and positive for `n_failed_6m` (+0.211): more recent support problems and failed payments raise estimated risk, while longer tenure lowers it.
 
 ## Part C
 
@@ -237,7 +246,7 @@ Full viewing-feature correlation matrix:
 | Ridge | 0.01 | 0.9941 | 0.9930 | 20.16 | 24.70 |
 | Lasso | 0.1 | 0.9941 | 0.9930 | 20.11 | 24.65 |
 
-Lasso sets tenure, weekly viewing hours, and channels watched to zero. These variables overlap strongly with other viewing measures, so Lasso can retain one representative signal and shrink redundant coefficients to zero. In five 80% training subsamples, the population standard deviation of the standardized weekly-hours coefficient is 1.945 for linear regression and 0.896 for Ridge. That drop shows how correlated predictors make individual linear coefficients unstable; regularization improves stability even when overall prediction remains similar.
+Lasso's exact zero coefficients are `tenure_months`, `hours_watched_per_week`, and `channels_watched`. These variables overlap strongly with other viewing measures, so Lasso can retain one representative signal and shrink redundant coefficients to zero. In five 80% training subsamples, the population standard deviation of the standardized `hours_watched_per_week` coefficient is 1.945 for linear regression and 0.896 for Ridge. That drop shows how correlated predictors make individual linear coefficients unstable; regularization improves stability even when overall prediction remains similar.
 
 ### Revenue at risk
 
