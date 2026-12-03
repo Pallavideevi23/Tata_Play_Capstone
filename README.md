@@ -246,7 +246,7 @@ Full viewing-feature correlation matrix:
 | Ridge | 0.01 | 0.9941 | 0.9930 | 20.16 | 24.70 |
 | Lasso | 0.1 | 0.9941 | 0.9930 | 20.11 | 24.65 |
 
-Lasso's exact zero coefficients are `tenure_months`, `hours_watched_per_week`, and `channels_watched`. These variables overlap strongly with other viewing measures, so Lasso can retain one representative signal and shrink redundant coefficients to zero. In five 80% training subsamples, the population standard deviation of the standardized `hours_watched_per_week` coefficient is 1.945 for linear regression and 0.896 for Ridge. That drop shows how correlated predictors make individual linear coefficients unstable; regularization improves stability even when overall prediction remains similar.
+Lasso's exact zero coefficients are `tenure_months`, `hours_watched_per_week`, and `channels_watched`. These variables overlap strongly with other viewing measures, so the model can explain much of the same variation with fewer coefficients. Lasso penalizes coefficient size and can set redundant predictors to exactly zero while retaining one representative signal. In five 80% training subsamples, the population standard deviation of the standardized `hours_watched_per_week` coefficient is 1.945 for linear regression and 0.896 for Ridge. That drop shows how correlated predictors make individual linear coefficients unstable; regularization improves stability even when overall prediction remains similar.
 
 ### Revenue at risk
 
@@ -277,7 +277,7 @@ For the readable 146 tickets, the weak system prompt is `TICKET CLASSIFIER. Clas
 | Strong zero-shot | 146/146 | 123 | 84.25% | 18 |
 | Few-shot | 146/146 | 142 | 97.26% | 18 |
 
-The four remaining few-shot errors all contain two intents. T0041 combines a completed recharge with a plan move; T0094 combines cancellation with picture freezing; T0110 and T0136 reject cancellation while reporting no signal. A production classifier could first detect multiple intents and emit a primary label plus secondary issue, or route mixed cases to a human. Chain-of-thought prompting can help when a difficult case needs an auditable multi-step rationale; it is unnecessary for this fixed four-label task because the few-shot prompt already classifies 97.26% correctly and a rationale would add tokens without changing the workflow.
+The four remaining few-shot errors all contain two intents. T0041 combines a completed recharge with a plan move; T0094 combines cancellation with picture freezing; T0110 and T0136 reject cancellation while reporting no signal. A production classifier could detect multiple intents and return a primary label plus a secondary issue. It could route ambiguous mixed-intent tickets to a human reviewer. Chain-of-thought prompting may be worth the added tokens when a difficult case needs an auditable, multi-step rationale. It is unnecessary here because this fixed-label task reaches 97.26% few-shot accuracy, and the rationale would not change the routing or response.
 
 ### Structured extraction
 

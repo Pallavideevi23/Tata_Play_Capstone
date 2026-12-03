@@ -6,17 +6,17 @@
     ],
     "columns": {
       "subscriber_id": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "city": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "plan_id": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
@@ -31,12 +31,12 @@
         "missing_pct": 4.099
       },
       "payment_mode": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 116,
         "missing_pct": 4.803
       },
       "auto_renew": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
@@ -76,7 +76,7 @@
         "missing_pct": 0.0
       },
       "closure_request_logged": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
@@ -99,32 +99,32 @@
     ],
     "columns": {
       "recharge_id": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "subscriber_id": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "recharge_date": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "amount_inr": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "status": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       },
       "channel": {
-        "dtype": "str",
+        "dtype": "object",
         "missing": 0,
         "missing_pct": 0.0
       }

@@ -48,10 +48,9 @@ def clean_and_store():
     audit_path = ROOT / "outputs/part_a_audit.json"
     audit_path.parent.mkdir(exist_ok=True)
     database=ROOT / "data/tataplay.db"
-    if not database.exists():
-        with sqlite3.connect(database) as con:
-            for name, frame in [("subscribers", sub), ("recharges", rec), ("plans", plans)]:
-                frame.to_sql(name, con, if_exists="replace", index=False)
+    with sqlite3.connect(database) as con:
+        for name, frame in [("subscribers", sub), ("recharges", rec), ("plans", plans)]:
+            frame.to_sql(name, con, if_exists="replace", index=False)
     audit_path.write_text(json.dumps(audit, indent=2), encoding="utf-8")
 
 
